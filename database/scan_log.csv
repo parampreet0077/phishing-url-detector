@@ -1,0 +1,17 @@
+timestamp,url,result,confidence,phish_prob,triggered
+2026-04-12T06:51:48Z,http://paypal.com.secure-verify.club/signin,PHISHING,1.0000,1.0000,subdomain_count; uses_https; has_suspicious_keywords
+2026-04-12T06:56:10Z,https://www.uplix.in/,SAFE,1.0000,0.0000,—
+2026-04-12T06:57:44Z,https://demo.testfire.net,SAFE,1.0000,0.0000,—
+2026-04-12T06:57:45Z,https://demo.testfire.net,SAFE,1.0000,0.0000,—
+2026-04-12T06:57:47Z,https://demo.testfire.net,SAFE,1.0000,0.0000,—
+2026-04-12T07:01:34Z,http://paytm-secure-login.verify-user.net,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:28:17Z,https://sgsbdb;sv'sf'vw;,SAFE,0.8850,0.1150,—
+2026-04-12T07:28:24Z,https://sgsbdb;sv'sf'vw;b,SAFE,0.8600,0.1400,—
+2026-04-12T07:29:48Z,http://sbi-update-account-alert.security-check.co,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:30:02Z,http://sbi-update-account-alert.security-check.co,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:33:37Z,http://sbi-update-account-alert.security-check.co,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:40:49Z,http://sbi-update-account-alert.security-check.co,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:45:21Z,http://sbi-update-account-alert.security-check.c,PHISHING,0.8800,0.8800,num_hyphens; subdomain_count; uses_https; has_suspicious_keywords
+2026-04-12T07:45:24Z,http://sbi-update-account-alert.security-check.,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T07:45:26Z,http://sbi-update-account-alert.security-check,PHISHING,0.8950,0.8950,num_hyphens; uses_https; has_suspicious_keywords
+2026-04-12T08:00:17Z,https://sbi-update-account-alert.security-check.co,PHISHING,0.7950,0.7950,num_hyphens; has_suspicious_keywords

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PhishGuard – Admin Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+
+{% if not logged_in %}
+<!-- ═══════════════ LOGIN FORM ══════════════════ -->
+<div class="admin-login-wrap">
+  <div class="admin-login-card">
+    <div class="admin-logo">🛡 PhishGuard</div>
+    <h1 class="admin-login-title">Admin Login</h1>
+    <p class="admin-login-sub">This page is restricted to administrators only.</p>
+
+    {% if error %}
+    <div class="admin-error">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/admin" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+               placeholder="Enter username" required autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               placeholder="Enter password" required autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="admin-login-btn">
+        🔓 Login to Admin Panel
+      </button>
+    </form>
+  </div>
+</div>
+
+{% else %}
+<!-- ═══════════════ ADMIN DASHBOARD ══════════════════ -->
+<nav class="admin-nav">
+  <div class="admin-nav-inner">
+    <span class="admin-nav-logo">🛡 PhishGuard — Admin Panel</span>
+    <div class="admin-nav-right">
+      <span class="admin-badge">✅ Logged In</span>
+      <a href="/logout" class="admin-logout-btn">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-dashboard">
+  <div class="admin-dashboard-inner">
+    <h1 class="admin-dash-title">Contact Settings</h1>
+    <p class="admin-dash-sub">Update the contact details shown on the public website.</p>
+
+    <div id="adminAlert" class="admin-alert" style="display:none"></div>
+
+    <div class="admin-card">
+      <h2 class="admin-card-title">📬 Edit Contact Information</h2>
+
+      <div class="admin-form">
+        <div class="admin-form-group">
+          <label>✉️ Email Address</label>
+          <input type="email" id="a-email"
+                 value="{{ contact.email }}" placeholder="email@example.com"/>
+        </div>
+        <div class="admin-form-group">
+          <label>📞 Phone Number</label>
+          <input type="text" id="a-phone"
+                 value="{{ contact.phone }}" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="admin-form-group">
+          <label>📸 Instagram Handle</label>
+          <input type="text" id="a-instagram"
+                 value="{{ contact.instagram }}" placeholder="@handle"/>
+        </div>
+        <div class="admin-form-group">
+          <label>📍 Location</label>
+          <input type="text" id="a-location"
+                 value="{{ contact.location }}" placeholder="City, Country"/>
+        </div>
+
+        <button class="admin-save-btn" onclick="saveContact()">
+          💾 Save Changes
+        </button>
+      </div>
+    </div>
+
+    <!-- Live preview card -->
+    <div class="admin-card admin-preview-card">
+      <h2 class="admin-card-title">👁 Live Preview</h2>
+      <div class="preview-contacts">
+        <div class="prev-item"><span>✉️</span><span id="prev-email">{{ contact.email }}</span></div>
+        <div class="prev-item"><span>📞</span><span id="prev-phone">{{ contact.phone }}</span></div>
+        <div class="prev-item"><span>📸</span><span id="prev-instagram">{{ contact.instagram }}</span></div>
+        <div class="prev-item"><span>📍</span><span id="prev-location">{{ contact.location }}</span></div>
+      </div>
+    </div>
+
+  </div><!-- /admin-dashboard-inner -->
+</div><!-- /admin-dashboard -->
+
+<script>
+// Live preview while typing
+["email","phone","instagram","location"].forEach(f => {
+  document.getElementById(`a-${f}`).addEventListener("input", function(){
+    document.getElementById(`prev-${f}`).textContent = this.value;
+  });
+});
+
+async function saveContact() {
+  const btn   = document.querySelector(".admin-save-btn");
+  const alert = document.getElementById("adminAlert");
+  btn.textContent = "⏳ Saving…";
+  btn.disabled    = true;
+
+  const payload = {
+    email:     document.getElementById("a-email").value,
+    phone:     document.getElementById("a-phone").value,
+    instagram: document.getElementById("a-instagram").value,
+    location:  document.getElementById("a-location").value,
+  };
+
+  try {
+    const res  = await fetch("/update-contact", {
+      method:  "POST",
+      headers: {"Content-Type":"application/json"},
+      body:    JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert.className    = "admin-alert admin-alert-success";
+      alert.textContent  = "✅ Contact details updated successfully!";
+      alert.style.display = "block";
+    } else {
+      throw new Error(data.error || "Unknown error");
+    }
+  } catch(e) {
+    alert.className    = "admin-alert admin-alert-error";
+    alert.textContent  = "❌ Error: " + e.message;
+    alert.style.display = "block";
+  }
+
+  btn.textContent = "💾 Save Changes";
+  btn.disabled    = false;
+  setTimeout(() => alert.style.display = "none", 4000);
+}
+</script>
+{% endif %}
+
+</body>
+</html>
